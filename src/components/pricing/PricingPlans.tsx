@@ -1,14 +1,17 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { PricingPlan } from '@/src/data/pricing';
+import { PricingPlan } from '@/src/data/pricing-data';
 import { CheckIcon, StarIcon } from '@heroicons/react/24/solid';
+import { useApp } from '@/src/app/context/AppContext';
 
 interface PricingPlansProps {
   plans: PricingPlan[];
 }
 
 export default function PricingPlans({ plans }: PricingPlansProps) {
+  const { t, language } = useApp();
+
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -41,6 +44,7 @@ export default function PricingPlans({ plans }: PricingPlansProps) {
               ? 'bg-white/80 dark:bg-slate-800/80 border-blue-300 shadow-2xl shadow-blue-500/20 scale-105' 
               : 'bg-white/60 dark:bg-slate-800/60 border-gray-200 dark:border-slate-700 shadow-xl'
           }`}
+          dir={language === 'ar' ? 'rtl' : 'ltr'}
         >
           {plan.popular && (
             <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
@@ -50,7 +54,7 @@ export default function PricingPlans({ plans }: PricingPlansProps) {
                 className="bg-gradient-to-r from-blue-500 to-purple-500 text-white px-6 py-2 rounded-full text-sm font-semibold flex items-center"
               >
                 <StarIcon className="w-4 h-4 mr-1" />
-                Most Popular
+                {t('pricing.mostPopular')}
               </motion.div>
             </div>
           )}
@@ -67,26 +71,24 @@ export default function PricingPlans({ plans }: PricingPlansProps) {
                 <span className="text-4xl font-bold text-gray-900 dark:text-white">
                   {plan.monthly}
                 </span>
-                <span className="text-gray-600 dark:text-gray-400">/month</span>
+                <span className="text-gray-600 dark:text-gray-400">/{t('common.month')}</span>
               </div>
               <p className="text-sm text-gray-600 dark:text-gray-400 mt-2">
-                or {plan.oneTime} one-time
+                {t('common.or')} {plan.oneTime} {t('common.oneTimePurchase')}
               </p>
             </div>
           </div>
 
-          <ul className="space-y-4 mb-8">
+          <ul className="space-y-4 mb-8 h-[52%]">
             {plan.features.map((feature, featureIndex) => (
               <motion.li
                 key={feature}
-                initial={{ opacity: 0, x: -20 }}
+                initial={{ opacity: 0, x: language === 'ar' ? 20 : -20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.5 + featureIndex * 0.1 }}
                 className="flex items-center text-gray-700 dark:text-gray-300"
               >
-                <CheckIcon className={`w-5 h-5 mr-3 ${
-                  plan.popular ? 'text-blue-500' : 'text-green-500'
-                }`} />
+                <CheckIcon className={`w-5 h-5 mr-3 ml-3 ${plan.popular ? 'text-blue-500' : 'text-green-500'}`} />
                 {feature}
               </motion.li>
             ))}
@@ -101,7 +103,7 @@ export default function PricingPlans({ plans }: PricingPlansProps) {
                 : 'bg-gray-900 dark:bg-white text-white dark:text-gray-900 hover:bg-gray-800 dark:hover:bg-gray-100'
             }`}
           >
-            {plan.name === 'Enterprise' ? 'Request Demo' : 'Start Now'}
+            {plan.name === t('pricing.plans.enterprise') ? t('pricing.requestDemo') : t('pricing.startNow')}
           </motion.button>
         </motion.div>
       ))}

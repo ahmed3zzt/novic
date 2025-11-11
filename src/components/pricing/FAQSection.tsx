@@ -3,6 +3,7 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { useState } from 'react';
 import { ChevronDownIcon } from '@heroicons/react/24/outline';
+import { useApp } from '@/src/app/context/AppContext';
 
 interface FAQ {
   question: string;
@@ -15,6 +16,7 @@ interface FAQSectionProps {
 
 export default function FAQSection({ faqs }: FAQSectionProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const { t, language } = useApp();
 
   return (
     <motion.section
@@ -23,13 +25,14 @@ export default function FAQSection({ faqs }: FAQSectionProps) {
       transition={{ duration: 0.6 }}
       viewport={{ once: true }}
       className="mb-20"
+      dir={language === 'ar' ? 'rtl' : 'ltr'}
     >
       <div className="text-center mb-12">
         <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">
-          Frequently Asked Questions
+          {t('faq.title')}
         </h2>
         <p className="text-gray-600 dark:text-gray-400 text-lg">
-          Everything you need to know about our pricing
+          {t('faq.subtitle')}
         </p>
       </div>
 
@@ -67,7 +70,7 @@ export default function FAQSection({ faqs }: FAQSectionProps) {
                   transition={{ duration: 0.3 }}
                 >
                   <div className="px-6 pb-4">
-                    <p className="text-gray-600 dark:text-gray-300 leading-relaxed">
+                    <p className="text-gray-600 dark:text-gray-300 leading-relaxed py-4">
                       {faq.answer}
                     </p>
                   </div>

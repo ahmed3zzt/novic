@@ -3,8 +3,10 @@
 import { motion } from 'framer-motion';
 import { useState } from 'react';
 import { EnvelopeIcon, PhoneIcon, MapPinIcon } from '@heroicons/react/24/outline';
+import { useApp } from '@/src/app/context/AppContext';
 
 export default function Contact() {
+  const { t, language } = useApp();
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -34,39 +36,40 @@ export default function Contact() {
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
           className="text-center mb-16"
+          dir={language === 'ar' ? 'rtl' : 'ltr'}
         >
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
-            Ready to Get Started?
+          <h2 className="text-4xl md:text-5xl font-bold text-white mb-4 center">
+            {t('contact.title')}
           </h2>
-          <p className="text-xl text-blue-100 max-w-2xl mx-auto">
-            Let's discuss your project and find the perfect solution for your business
+          <p className="text-xl text-blue-100 max-w-2xl mx-auto center">
+            {t('contact.subtitle')}
           </p>
         </motion.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
           {/* Contact Information */}
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
+            initial={{ opacity: 0, x: language === 'ar' ? 30 : -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
             className="space-y-8"
+            dir={language === 'ar' ? 'rtl' : 'ltr'}
           >
             <div>
-              <h3 className="text-2xl font-bold text-white mb-6">Get in Touch</h3>
-              <p className="text-blue-100 mb-8">
-                We're here to help you transform your business with cutting-edge digital solutions. 
-                Reach out to us and let's build something amazing together.
+              <h3 className="text-2xl font-bold text-white mb-6 ">{t('contact.getInTouch')}</h3>
+              <p className="text-blue-100 mb-8 ">
+                {t('contact.contactDesc')}
               </p>
             </div>
 
             <div className="space-y-4">
-              <div className="flex items-center gap-4 text-blue-100">
+              <div className="flex items-center gap-4 text-blue-100 ">
                 <div className="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center">
                   <EnvelopeIcon className="w-6 h-6" />
                 </div>
                 <div>
-                  <div className="font-semibold">Email</div>
+                  <div className="font-semibold">{t('contact.email')}</div>
                   <div>hello@novic.com</div>
                 </div>
               </div>
@@ -76,7 +79,7 @@ export default function Contact() {
                   <PhoneIcon className="w-6 h-6" />
                 </div>
                 <div>
-                  <div className="font-semibold">Phone</div>
+                  <div className="font-semibold">{t('contact.phone')}</div>
                   <div>+1 (555) 123-4567</div>
                 </div>
               </div>
@@ -86,7 +89,7 @@ export default function Contact() {
                   <MapPinIcon className="w-6 h-6" />
                 </div>
                 <div>
-                  <div className="font-semibold">Office</div>
+                  <div className="font-semibold">{t('contact.office')}</div>
                   <div>123 Business Ave, Suite 100<br />New York, NY 10001</div>
                 </div>
               </div>
@@ -95,16 +98,16 @@ export default function Contact() {
 
           {/* Contact Form */}
           <motion.div
-            initial={{ opacity: 0, x: 30 }}
+            initial={{ opacity: 0, x: language === 'ar' ? -30 : 30 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
           >
-            <form onSubmit={handleSubmit} className="bg-white rounded-2xl p-8 shadow-2xl">
+            <form onSubmit={handleSubmit} className="bg-white rounded-2xl p-8 shadow-2xl" dir={language === 'ar' ? 'rtl' : 'ltr'}>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                 <div>
                   <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-2">
-                    Full Name *
+                    {t('contact.fullName')} *
                   </label>
                   <input
                     type="text"
@@ -114,13 +117,13 @@ export default function Contact() {
                     value={formData.name}
                     onChange={handleChange}
                     className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
-                    placeholder="Your full name"
+                    placeholder={t('contact.yourFullName')}
                   />
                 </div>
 
                 <div>
                   <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
-                    Email Address *
+                    {t('contact.emailAddress')} *
                   </label>
                   <input
                     type="email"
@@ -130,14 +133,14 @@ export default function Contact() {
                     value={formData.email}
                     onChange={handleChange}
                     className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
-                    placeholder="your@email.com"
+                    placeholder={t('contact.yourEmail')}
                   />
                 </div>
               </div>
 
               <div className="mb-6">
                 <label htmlFor="company" className="block text-sm font-medium text-gray-700 mb-2">
-                  Company
+                  {t('contact.company')}
                 </label>
                 <input
                   type="text"
@@ -146,13 +149,13 @@ export default function Contact() {
                   value={formData.company}
                   onChange={handleChange}
                   className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
-                  placeholder="Your company name"
+                  placeholder={t('contact.yourCompany')}
                 />
               </div>
 
               <div className="mb-6">
                 <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-2">
-                  Project Details *
+                  {t('contact.projectDetails')} *
                 </label>
                 <textarea
                   id="message"
@@ -162,7 +165,7 @@ export default function Contact() {
                   value={formData.message}
                   onChange={handleChange}
                   className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all resize-none"
-                  placeholder="Tell us about your project requirements..."
+                  placeholder={t('contact.projectPlaceholder')}
                 />
               </div>
 
@@ -172,7 +175,7 @@ export default function Contact() {
                 type="submit"
                 className="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white py-4 px-6 rounded-xl font-semibold shadow-lg hover:shadow-xl transition-all"
               >
-                Send Message
+                {t('contact.sendMessage')}
               </motion.button>
             </form>
           </motion.div>

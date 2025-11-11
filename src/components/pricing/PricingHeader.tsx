@@ -1,6 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import { useApp } from '@/src/app/context/AppContext';
 
 interface PricingHeaderProps {
   title: string;
@@ -8,18 +9,21 @@ interface PricingHeaderProps {
 }
 
 export default function PricingHeader({ title, description }: PricingHeaderProps) {
+  const { language } = useApp();
+
   return (
     <motion.section
       initial={{ opacity: 0, y: 30 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6 }}
       className="text-center mb-16"
+      dir={language === 'ar' ? 'rtl' : 'ltr'}
     >
       <motion.h1
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.2 }}
-        className="text-4xl md:text-6xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent mb-6"
+        className="text-4xl md:text-6xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent mb-6 center h-24"
       >
         {title}
       </motion.h1>
@@ -27,7 +31,7 @@ export default function PricingHeader({ title, description }: PricingHeaderProps
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.3 }}
-        className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto leading-relaxed"
+        className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto leading-relaxed center"
       >
         {description}
       </motion.p>

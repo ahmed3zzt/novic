@@ -2,19 +2,22 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Import Cairo font with Arabic subset first */
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@200;300;400;500;600;700;800;900&display=swap&subset=arabic');
+
 :root {
   --foreground-rgb: 0, 0, 0;
   --background-start-rgb: 255, 255, 255;
   --background-end-rgb: 255, 255, 255;
-  --font-sans: var(--font-montserrat), system-ui, -apple-system, sans-serif;
+  --font-cairo: 'Cairo', system-ui, -apple-system, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
-  }
+/* Apply Cairo to all elements */
+* {
+  font-family: var(--font-cairo) !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 body {
@@ -25,20 +28,52 @@ body {
       rgb(var(--background-end-rgb))
     )
     rgb(var(--background-start-rgb));
-  font-family: var(--font-montserrat);
+  font-family: var(--font-cairo);
   font-weight: 400;
   line-height: 1.5;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 
-/* Ensure all text uses Montserrat */
-h1, h2, h3, h4, h5, h6, p, a, button, input, textarea, select, label, span, div {
-  font-family: inherit;
+/* RTL and LTR support */
+[dir="rtl"] {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+[dir="ltr"] {
+  text-align: left;
+}
+
+/* Arabic text improvements */
+.arabic-text {
+  font-feature-settings: "ss01" 1, "ss02" 1, "ss03" 1, "ss04" 1, "ss05" 1, "ss06" 1, "ss07" 1;
+  letter-spacing: 0;
+  direction: rtl;
+  margin-left: 10px;
+}
+
+/* Ensure proper font rendering for Arabic */
+@supports (font-variation-settings: normal) {
+  :root {
+    --font-cairo: 'Cairo Variable', 'Cairo', system-ui, -apple-system, sans-serif;
   }
+}
+
+/* Add variable font support */
+@font-face {
+  font-family: 'Cairo Variable';
+  src: url('https://fonts.gstatic.com/s/cairo/v20/SLXGc1nY6HkvalIhTp4m8dN98KbD0jtG9D2q4SYkF0.woff2') format('woff2');
+  font-weight: 200 1000;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Fix for Chrome font rendering */
+@media screen and (-webkit-min-device-pixel-ratio: 0) {
+  * {
+    -webkit-font-smoothing: antialiased !important;
+  }
+}
+
+.center{
+  text-align: center;
 }

@@ -1,11 +1,14 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { pricingData } from '@/src/data/pricing';
 import Link from 'next/link';
 import { CheckIcon, StarIcon } from '@heroicons/react/24/solid';
+import { useApp } from '@/src/app/context/AppContext';
+import { usePricingData } from '@/src/data/pricing';
 
 export default function PricingSection() {
+  const { t, language } = useApp();
+  const { pricingData } = usePricingData();
   const featuredServices = Object.values(pricingData).slice(0, 3);
 
   return (
@@ -17,12 +20,13 @@ export default function PricingSection() {
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
           className="text-center mb-16"
+          dir={language === 'ar' ? 'rtl' : 'ltr'}
         >
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4">
-            Simple, Transparent <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">Pricing</span>
+          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4 center">
+            {t('pricing.title')}
           </h2>
-          <p className="text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-            Choose the perfect plan for your business. All plans include core features with flexible payment options.
+          <p className="text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto center">
+            {t('pricing.subtitle')}
           </p>
         </motion.div>
 
@@ -35,11 +39,12 @@ export default function PricingSection() {
               transition={{ delay: serviceIndex * 0.2 }}
               viewport={{ once: true }}
               className="bg-white dark:bg-slate-800 rounded-2xl shadow-xl border border-gray-200 dark:border-slate-700 overflow-hidden"
+              dir={language === 'ar' ? 'rtl' : 'ltr'}
             >
               {/* Service Header */}
               <div className="bg-gradient-to-r from-blue-600 to-purple-600 p-6 text-white">
                 <h3 className="text-2xl font-bold mb-2">{service.title}</h3>
-                <p className="text-blue-100 opacity-90">{service.description}</p>
+                <p className="text-blue-100 opacity-90 text-sm">{service.description}</p>
               </div>
 
               {/* Plans */}
@@ -47,7 +52,7 @@ export default function PricingSection() {
                 {service.plans.slice(0, 2).map((plan, planIndex) => (
                   <motion.div
                     key={plan.name}
-                    initial={{ opacity: 0, x: -20 }}
+                    initial={{ opacity: 0, x: language === 'ar' ? 20 : -20 }}
                     whileInView={{ opacity: 1, x: 0 }}
                     transition={{ delay: serviceIndex * 0.2 + planIndex * 0.1 }}
                     viewport={{ once: true }}
@@ -60,19 +65,27 @@ export default function PricingSection() {
                     {plan.popular && (
                       <div className="flex items-center gap-1 mb-2">
                         <StarIcon className="w-4 h-4 text-yellow-500" />
-                        <span className="text-sm font-semibold text-blue-600 dark:text-blue-400">Most Popular</span>
+                        <span className="text-sm font-semibold text-blue-600 dark:text-blue-400">
+                          {t('pricing.mostPopular')}
+                        </span>
                       </div>
                     )}
                     
                     <div className="flex justify-between items-start mb-3">
                       <div>
-                        <h4 className="font-bold text-gray-900 dark:text-white">{plan.name}</h4>
+                        <h4 className="font-bold text-gray-900 dark:text-white">
+                          {plan.name}
+                        </h4>
                         <div className="flex items-baseline gap-1 mt-1">
-                          <span className="text-2xl font-bold text-gray-900 dark:text-white">{plan.monthly}</span>
-                          <span className="text-gray-600 dark:text-gray-400 text-sm">/month</span>
+                          <span className="text-2xl font-bold text-gray-900 dark:text-white">
+                            {plan.monthly}
+                          </span>
+                          <span className="text-gray-600 dark:text-gray-400 text-sm">
+                            /{t('common.month')}
+                          </span>
                         </div>
                         <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
-                          or {plan.oneTime} one-time
+                          {t('common.or')} {plan.oneTime} {t('common.oneTimePurchase')}
                         </p>
                       </div>
                     </div>
@@ -86,7 +99,7 @@ export default function PricingSection() {
                       ))}
                       {plan.features.length > 3 && (
                         <li className="text-sm text-blue-600 dark:text-blue-400">
-                          +{plan.features.length - 3} more features
+                          +{plan.features.length - 3} {t('common.seeAllFeatures')}
                         </li>
                       )}
                     </ul>
@@ -100,7 +113,7 @@ export default function PricingSection() {
                             : 'bg-gray-100 dark:bg-slate-700 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-slate-600'
                         }`}
                       >
-                        View Details
+                        {t('pricing.viewDetails')}
                       </Link>
                     </div>
                   </motion.div>
@@ -113,7 +126,7 @@ export default function PricingSection() {
                   href={`/pricing/${service.slug}`}
                   className="w-full bg-gray-900 dark:bg-white text-white dark:text-gray-900 py-3 px-6 rounded-xl font-semibold hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors text-center block"
                 >
-                  View All Plans
+                  {t('pricing.viewAllPlans')}
                 </Link>
               </div>
             </motion.div>
@@ -127,24 +140,24 @@ export default function PricingSection() {
           transition={{ delay: 0.6 }}
           viewport={{ once: true }}
           className="text-center mt-16"
+          dir={language === 'ar' ? 'rtl' : 'ltr'}
         >
           <div className="bg-white dark:bg-slate-800 rounded-2xl p-8 border border-gray-200 dark:border-slate-700 max-w-4xl mx-auto">
-            <h3 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-4">
-              Need a Custom Solution?
+            <h3 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-4 center">
+              {t('pricing.customSolution')}
             </h3>
-            <p className="text-gray-600 dark:text-gray-300 mb-6 max-w-2xl mx-auto">
-              We offer tailored pricing for enterprises and custom requirements. 
-              Get in touch with our team for a personalized quote.
+            <p className="text-gray-600 dark:text-gray-300 mb-6 max-w-2xl mx-auto center">
+              {t('pricing.customDesc')}
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
                 href="/pricing/custom"
                 className="bg-gradient-to-r from-blue-600 to-purple-600 text-white px-8 py-4 rounded-xl font-semibold hover:shadow-lg transition-all"
               >
-                Get Custom Quote
+                {t('pricing.getCustomQuote')}
               </Link>
               <button className="border-2 border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 px-8 py-4 rounded-xl font-semibold hover:border-blue-500 transition-colors">
-                Contact Sales
+                {t('pricing.contactSales')}
               </button>
             </div>
           </div>

@@ -1,10 +1,14 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { testimonials } from '@/src/data/homepage';
 import { StarIcon } from '@heroicons/react/24/solid';
+import { useApp } from '@/src/app/context/AppContext';
+import { useHomepageData } from '@/src/data/homepage';
 
 export default function Testimonials() {
+  const { t, language } = useApp();
+  const { testimonials } = useHomepageData();
+
   return (
     <section className="py-20 bg-white dark:bg-slate-900">
       <div className="container mx-auto px-4">
@@ -14,12 +18,13 @@ export default function Testimonials() {
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
           className="text-center mb-16"
+          dir={language === 'ar' ? 'rtl' : 'ltr'}
         >
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4">
-            What Our <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">Clients Say</span>
+          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4 center">
+            {t('testimonials.title')}
           </h2>
-          <p className="text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-            Join hundreds of satisfied businesses that trust Novic for their digital transformation
+          <p className="text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto center">
+            {t('testimonials.subtitle')}
           </p>
         </motion.div>
 
@@ -32,6 +37,7 @@ export default function Testimonials() {
               transition={{ delay: index * 0.2 }}
               viewport={{ once: true }}
               className="bg-gray-50 dark:bg-slate-800 rounded-2xl p-6 border border-gray-200 dark:border-slate-700"
+              dir={language === 'ar' ? 'rtl' : 'ltr'}
             >
               {/* Rating */}
               <div className="flex gap-1 mb-4">

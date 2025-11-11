@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
-import { Montserrat } from 'next/font/google';
+import { Cairo } from 'next/font/google';
 import "./globals.css";
+import { AppProvider } from "./context/AppContext";
 
-const montserrat = Montserrat({
-  subsets: ['latin'],
+// Load Cairo font with variable font support
+const cairo = Cairo({
+  subsets: ['latin', 'arabic'],
   display: 'swap',
-  variable: '--font-montserrat',
-  weight: ['100', '200', '300', '400', '500', '600', '700', '800', '900'],
-  style: ['normal', 'italic'],
+  variable: '--font-cairo',
+  weight: ['200', '300', '400', '500', '600', '700', '800', '900'],
 });
 
 export const metadata: Metadata = {
@@ -23,8 +24,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="scroll-smooth">
-      <body className={`${montserrat.variable} font-normal antialiased bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100`}>
-        {children}
+      <body className={`${cairo.variable}  font-normal antialiased bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100`}>
+        <AppProvider>
+          {children}
+        </AppProvider>
       </body>
     </html>
   );

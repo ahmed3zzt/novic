@@ -1,16 +1,16 @@
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { pricingData } from '@/src/data/pricing';
 import PricingPage from '@/src/components/pricing/PricingPage';
+import { defaultPricingData, getServiceSlugs, ServiceSlug } from '@/src/data/pricing-data';
 
 interface Props {
   params: {
-    serviceSlug: string;
+    serviceSlug: ServiceSlug;
   };
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const service = pricingData[params.serviceSlug];
+  const service = defaultPricingData[params.serviceSlug];
   
   if (!service) {
     return {
@@ -31,13 +31,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export async function generateStaticParams() {
-  return Object.keys(pricingData).map((slug) => ({
+  const slugs = getServiceSlugs();
+  
+  return slugs.map((slug) => ({
     serviceSlug: slug,
   }));
 }
 
 export default function ServicePricingPage({ params }: Props) {
-  const service = pricingData[params.serviceSlug];
+  const service = defaultPricingData[params.serviceSlug];
 
   if (!service) {
     notFound();
